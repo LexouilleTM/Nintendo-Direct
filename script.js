@@ -1,7 +1,7 @@
 let targetDate = null;
 let countdownInterval = null;
 
-fetch('directs.json')
+fetch(`directs.json?t=${Date.now()}`, { cache: 'no-store' })
     .then(response => {
         if (!response.ok) throw new Error("Error loading Direct data");
         return response.json();
