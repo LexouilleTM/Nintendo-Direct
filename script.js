@@ -54,15 +54,46 @@ function initNextDirect(directsList) {
         document.getElementById('direct-title').innerText = `${nextDirect.title}`;
     }
 
-    const localFormatter = new Intl.DateTimeFormat(navigator.language, {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-    });
-    document.getElementById('display-date').innerText = localFormatter.format(targetDate);
+    const dateEl = document.getElementById('display-date');
+    dateEl.textContent = '';
+
+    const datePart = document.createElement('span');
+    datePart.textContent = `${formatLocalDate(targetDate)} |`;
+
+    const timePart = document.createElement('span');
+    timePart.textContent = formatLocalTime(targetDate);
+
+    dateEl.append(datePart, ' ', timePart);
 
     updateCountdown();
     countdownInterval = setInterval(updateCountdown, 1000);
+}
+
+function formatLocalDate(date) {
+    return new Intl.DateTimeFormat(navigator.language, {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).format(date);
+}
+
+function formatLocalTime(date) {
+    const hourCycle = new Intl.DateTimeFormat(navigator.language, { hour: 'numeric' })
+        .resolvedOptions().hourCycle;
+    const uses12h = hourCycle === 'h11' || hourCycle === 'h12';
+    const hours = date.getHours();
+    const minutes = date.getMinutes();
+
+    if (uses12h) {
+        return new Intl.DateTimeFormat(navigator.language, {
+            hour: 'numeric',
+            minute: minutes === 0 ? undefined : '2-digit'
+        }).format(date);
+    }
+
+    return minutes === 0
+        ? `${hours}h`
+        : `${hours}h${String(minutes).padStart(2, '0')}`;
 }
 
 function updateCountdown() {
