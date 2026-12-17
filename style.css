@@ -57,6 +57,11 @@ body {
     margin-top: 0;
     margin-bottom: 50px;
     letter-spacing: 2px;
+    text-align: center;
+}
+
+.date-display span {
+    white-space: nowrap;
 }
 
 .countdown {
